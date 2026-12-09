@@ -7,40 +7,99 @@
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
     <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        #mainRightPartDiv {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 50%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        #mainRightUpperPartDiv,
+        #mainRightLowerPartDiv {
+            display: flex;
+            flex-direction: row;
+            height: 50%;
+            width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        #WeatherMainDiv {
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.6vh 0.8vw;
+            width: 25%;
+        }
+
         .mainDivClass {
             display: flex;
-            border: 1px solid black; border-radius: 8px;
-            margin:1px;
+            border: 1px solid black;
+            border-radius: 8px;
+            margin: 2px;
+            box-sizing: border-box;
+            overflow: hidden;
         }
+
         .weatherSubClass {
             display: flex;
-            margin-top: 1.5vh;
             flex-direction: column;
+            align-items: center;
+            margin-top: 0.4vh;
+            min-height: 0;
         }
 
         .weatherImageClass {
-            max-height: 17vh;
-            max-width: 17vh;
-            margin-left: auto;
-            margin-right: auto;
+            max-height: 13vh;
+            max-width: 13vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
         }
 
         .weatherTextClass {
             text-align: center;
-            font-family:khand, Helvetica, Arial, sans-serif;
-            color: rgb(0,150,190);
-            font-size: 2vmin;
+            font-family: khand, Helvetica, Arial, sans-serif;
+            color: rgb(0, 150, 190);
+            font-size: 1.8vmin;
+            line-height: 1.1;
         }
 
         .hide {
-            display: none;
+            display: none !important;
+        }
+
+        #askiDataDiv {
+            width: 25%;
+            flex-direction: column;
+            padding: 0.4vh 0.4vw;
+        }
+
+        #askiDataDiv h2 {
+            margin: 0.2vh 0 0.3vh 0;
+            font-size: 2.1vmin;
+            line-height: 1.1;
+            text-align: center;
+            font-family: khand, Helvetica, Arial, sans-serif;
         }
 
         #askiValuesTable {
             width: 100%;
+            height: 100%;
             border-collapse: collapse;
             font-variant-numeric: tabular-nums;
-            margin-top: 2vh;
+            font-family: khand, Helvetica, Arial, sans-serif;
+            font-size: 1.45vmin;
         }
 
         #askiValuesTable .aski-row {
@@ -52,14 +111,65 @@
         }
 
         #askiValuesTable .aski-label-td {
-            padding: 0.25vh 0.4vw 0.25vh 0.6vw;
+            padding: 0.08vh 0.3vw;
+            line-height: 1.05;
         }
 
         #askiValuesTable .aski-value-td {
-            padding: 0.25vh 0.6vw 0.25vh 0.4vw;
+            padding: 0.08vh 0.3vw;
+            line-height: 1.05;
             text-align: right;
             font-weight: bold;
             white-space: nowrap;
+        }
+
+        #inputOutputTimeMainDiv {
+            width: 75%;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 0.5vh 1vw;
+        }
+
+        #Uhrzeit {
+            text-align: center;
+            font-family: khand, Helvetica, Arial, sans-serif;
+            font-size: 20vmin;
+            font-weight: bolder;
+            line-height: 0.92;
+        }
+
+        #DatumAll {
+            display: flex;
+            flex-direction: row;
+            margin-top: 0.8vh;
+        }
+
+        #DatumLeft,
+        #DatumRight {
+            display: flex;
+            flex-direction: column;
+            width: 50%;
+        }
+
+        #DatumNumeric,
+        #DatumMonth {
+            font-family: khand, Helvetica, Arial, sans-serif;
+            font-size: 3.8vmin;
+            text-align: right;
+            font-weight: bolder;
+            line-height: 1.1;
+            padding-right: 2vw;
+        }
+
+        #DatumWeekday,
+        #DatumKw {
+            font-family: khand, Helvetica, Arial, sans-serif;
+            font-size: 3.8vmin;
+            text-align: right;
+            font-weight: bolder;
+            line-height: 1.1;
+            padding-right: 2vw;
         }
     </style>
 </head>
@@ -77,9 +187,9 @@
 
 
     </div>
-    <div id="mainRightPartDiv" style="display: flex; flex-direction: column; height: 100%; width: 50%; box-sizing: border-box;">
-        <div id="mainRightUpperPartDiv" style="display: flex; flex-direction: row; height: 50%; width: 100%; box-sizing: border-box;">
-            <div id="WeatherMainDiv" class="mainDivClass" style="flex-direction: column; padding: 1vmin; width:25%;; box-sizing: border-box;">
+    <div id="mainRightPartDiv">
+        <div id="mainRightUpperPartDiv">
+            <div id="WeatherMainDiv" class="mainDivClass">
                 <div id="weatherHeadline" class="" style="text-align: center; font-family:khand, Helvetica, Arial, sans-serif; color: rgb(0,150,190); font-size: 3vmin; margin-left:8px">Wetter</div>
 
                 <div id="weatherRainIconDiv" class="weatherSubClass hide">
@@ -113,7 +223,7 @@
                     <div style="display: flex; flex-direction: column;">
                         <div id="homeAssistantStatusFenster" style="margin-right:auto; margin-left: auto;padding-top: 0.5vh"> </div>
                     </div>
-                    <table style="margin-top: 1.6vh; margin-right:auto; margin-left: auto; border-collapse: collapse; font-family:khand, Helvetica, Arial, sans-serif; font-size: 1.7vmin; font-weight: bold;">
+                    <table style="margin-right:auto; margin-left: auto; border-collapse: collapse; font-family:khand, Helvetica, Arial, sans-serif; font-size: 1.7vmin; font-weight: bold;">
                         <tr style="border-bottom: 2px solid black;">
                             <th style="border-right: 1px solid gray; padding-right: 10px; text-align: left">Sensor</th>
                             <th style="padding-left: 10px;border-right: 1px solid gray; padding-right: 10px">°C</th>
@@ -180,19 +290,19 @@
             </div>
 
         </div>
-        <div id="mainRightLowerPartDiv" style="display: flex; flex-direction: row; height: 50%; width: 100%; box-sizing: border-box;">
-            <div id="askiDataDiv" class="mainDivClass" style="width: 25%; display: block; flex-direction: row;; box-sizing: border-box;">
+        <div id="mainRightLowerPartDiv">
+            <div id="askiDataDiv" class="mainDivClass">
             </div>
-            <div id="inputOutputTimeMainDiv" class="mainDivClass" style="width: 75%; display: flex; flex-direction: column; position: relative; box-sizing: border-box;">
-                <div id="Uhrzeit" style="text-align: center;font-family:khand, Helvetica, Arial, sans-serif; font-size: 26vmin; font-weight: bolder; position: relative"></div>
-                <div id="DatumAll" style="display: flex; flex-direction: row;">
-                    <div id="DatumLeft" style="display: flex; flex-direction: column; width:50%">
-                        <div id="DatumNumeric" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder"></div>
-                        <div id="DatumMonth" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder"></div>
+            <div id="inputOutputTimeMainDiv" class="mainDivClass">
+                <div id="Uhrzeit"></div>
+                <div id="DatumAll">
+                    <div id="DatumLeft">
+                        <div id="DatumNumeric"></div>
+                        <div id="DatumMonth"></div>
                     </div>
-                    <div id="DatumRight" style="display: flex; flex-direction: column; width:50%">
-                        <div id="DatumWeekday" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder; padding-right: 4vmin"></div>
-                        <div id="DatumKw" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder; padding-right: 4vmin"></div>
+                    <div id="DatumRight">
+                        <div id="DatumWeekday"></div>
+                        <div id="DatumKw"></div>
                     </div>
                 </div>
             </div>

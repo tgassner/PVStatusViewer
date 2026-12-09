@@ -35,186 +35,172 @@
         .hide {
             display: none;
         }
+
+        #askiValuesTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+            margin-top: 2vh;
+        }
+
+        #askiValuesTable .aski-row {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        #askiValuesTable .aski-row:last-child {
+            border-bottom: none;
+        }
+
+        #askiValuesTable .aski-label-td {
+            padding: 0.25vh 0.4vw 0.25vh 0.6vw;
+        }
+
+        #askiValuesTable .aski-value-td {
+            padding: 0.25vh 0.6vw 0.25vh 0.4vw;
+            text-align: right;
+            font-weight: bold;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body style="margin: 0.7vmin;">
 
-<div id="mainTableDiv" style="display: flex;  flex-direction: column; height: 98vh; width:98vw">
-    <div id="mainUpperPartDiv" style="display: flex; flex-direction: row; height: 49vh; width:100%">
-        <div id="barDiagrammMainDiv" class="mainDivClass" style="flex-direction: column; width:13%;">
-            <div id="OverviewBarInfoDiv" style="display: flex; text-align: center; font-family:khand, Helvetica, Arial, sans-serif; color: rgb(0,150,190); font-size: 1.55vmin; margin-left:8px; margin-top:3px"></div>
-            <div style="height:90%; display: flex; padding:5px">
-                <canvas id="chartBarCanvas"></canvas>
-            </div>
-        </div>
-        <div id="cakeDiagrammMainDiv" class="mainDivClass" style="width:15%;  ; padding:5px">
-            <canvas id="chartPieCanvas"></canvas>
-        </div>
-        <div id="shortHistoryMainDiv" class="mainDivClass" style="flex-direction: column; width:20%;">
-            <div id="smallHistoryInfoDiv" style="display: flex; text-align: center; font-family:khand, Helvetica, Arial, sans-serif; color: rgb(0,150,190); font-size: 2.6vmin; margin-left:8px"></div>
-            <div style="height:90%; display: flex">
-                <canvas id="chartSmallHistoryCanvas"></canvas>
-            </div>
-        </div>
-        <div id="WeatherMainDiv" class="mainDivClass" style="flex-direction: column; padding: 1vmin; width:12%;">
-            <div id="weatherHeadline" class="" style="text-align: center; font-family:khand, Helvetica, Arial, sans-serif; color: rgb(0,150,190); font-size: 3vmin; margin-left:8px">Wetter</div>
+<div id="mainTableDiv" style="display: flex;  flex-direction: row; height: 98vh; width:98vw">
+    <div id="mainleftPartDiv" style="display: flex; flex-direction: row; height: 100%; width:50%">
 
-            <div id="weatherRainIconDiv" class="weatherSubClass hide">
-                <div class="weatherTextClass">Regen</div>
-                <img src="img/rain.png" class="weatherImageClass" alt="Regen">
-            </div>
+        <iframe
+                id="askiFrame"
+                src="http://aski.intern/dashboards/6a44f589?mode=minimal"
+                style="width: 100%; height: 100%; border: 0;"
+                referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
 
-            <div id="weatherDryIconDiv"  class="weatherSubClass hide">
-                <div class="weatherTextClass">Trocken</div>
-                <img src="img/dry.png"  class="weatherImageClass" alt="Trocken - kein Regen">
-            </div>
 
-            <div id="weatherWindIconDiv" class="weatherSubClass hide">
-                <div class="weatherTextClass">Sturm</div>
-                <img src="img/wind.png" class="weatherImageClass" alt="Wind">
-            </div>
-
-            <div id="weatherLullIconDiv" class="weatherSubClass hide">
-                <div class="weatherTextClass">Flaute</div>
-                <img src="img/loll.png" class="weatherImageClass" alt="Flaute">
-            </div>
-        </div>
-        <div id="SensorMainDiv" class="mainDivClass" style="flex-direction:column;width:40%; position:relative">
-            <div style="display: flex; flex-direction: row; margin-top: 1vh; margin-bottom: 2vh;">
-                <div style="height:6vmin; display: flex; margin-left:auto; margin-right:auto"><img src="img/td_sz.svg" style="height:100%;width:100%" alt=""></div>
-                <div style="height:6vmin; display: flex; margin-left:auto; margin-right:auto"><img src="img/PLEXIGLAS-in-jeder-Form.svg" style="height:100%;width:100%" alt=""></div>
-                <div style="height:6vmin; display: flex; margin-left:auto; margin-right:auto"><img src="img/token_gelb.svg" style="height:100%;width:100% " alt=""></div>
-            </div>
-
-            <div style="display: flex; flex-direction: row; height:38vh">
-                <div style="display: flex; flex-direction: column;">
-                <div id="homeAssistantStatusFenster" style="margin-right:auto; margin-left: auto;padding-top: 0.5vh"> </div>
-                </div>
-                <table style="margin-top: 1.6vh; margin-right:auto; margin-left: auto; border-collapse: collapse; font-family:khand, Helvetica, Arial, sans-serif; font-size: 1.7vmin; font-weight: bold;">
-                    <tr style="border-bottom: 2px solid black;">
-                        <th style="border-right: 1px solid gray; padding-right: 10px; text-align: left">Sensor</th>
-                        <th style="padding-left: 10px;border-right: 1px solid gray; padding-right: 10px">°C</th>
-                        <th style="padding-left: 10px;border-right: 1px solid gray; padding-right: 10px">% rF </th>
-                        <th style="padding-left: 10px;">𝜏 °C</th>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;padding-right: 10px">Verarbeitung</td>
-                        <td id="tdVerarbeitungGrad" style="padding-left: 10px; border-right: 1px solid gray; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td id="tdVerarbeitungProzent" style="padding-left: 20px; border-right: 1px solid gray;border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td id="tdVerarbeitungTaupunkt" style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Zuschnitt Mitte</td>
-                        <td id="tdZuschnittMitteGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Zuschnitt Decke</td>
-                        <td id="tdZuschnittDeckeGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"> </td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Kino</td>
-                        <td id="tdKinoGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Draußen</td>
-                        <td id="tdDrauszenGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Halle Rolltor</td>
-                        <td id="tdHalleRolltorGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td id="tdHalleRolltorProzent" style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td id="tdHalleRolltorTaupunkt" style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Halle Laser</td>
-                        <td id="tdHalleLaserGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid gray;">
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Halle Laser Decke</td>
-                        <td id="tdHalleLaserDeckeGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                    <tr>
-                        <td style="border-right: 1px solid gray;; padding-right: 10px">Kleberaum</td>
-                        <td id="tdKleberaum" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                        <td style="padding-left: 20px; "></td>
-                    </tr>
-                </table>
-            </div>
-            <div style="position: absolute; right:5px; font-size: 1.6vmin; bottom: 5px" id="lastrefresh"></div>
-        </div>
     </div>
-    <div id="mainLowerPartDiv" style="display: flex; flex-direction: row; height: 49vh; width: 100%">
-        <div id="longHistoryMainDiv" class="mainDivClass" style="flex-direction: column; width: 50%; ">
-            <div id="largeHistoryInfoDiv" style="display: flex; text-align: center; font-family:khand, Helvetica, Arial, sans-serif; color: rgb(0,150,190); font-size: 2vmin; margin-left: 15px">
+    <div id="mainRightPartDiv" style="display: flex; flex-direction: column; height: 100%; width: 50%; box-sizing: border-box;">
+        <div id="mainRightUpperPartDiv" style="display: flex; flex-direction: row; height: 50%; width: 100%; box-sizing: border-box;">
+            <div id="WeatherMainDiv" class="mainDivClass" style="flex-direction: column; padding: 1vmin; width:25%;; box-sizing: border-box;">
+                <div id="weatherHeadline" class="" style="text-align: center; font-family:khand, Helvetica, Arial, sans-serif; color: rgb(0,150,190); font-size: 3vmin; margin-left:8px">Wetter</div>
+
+                <div id="weatherRainIconDiv" class="weatherSubClass hide">
+                    <div class="weatherTextClass">Regen</div>
+                    <img src="img/rain.png" class="weatherImageClass" alt="Regen">
+                </div>
+
+                <div id="weatherDryIconDiv"  class="weatherSubClass hide">
+                    <div class="weatherTextClass">Trocken</div>
+                    <img src="img/dry.png"  class="weatherImageClass" alt="Trocken - kein Regen">
+                </div>
+
+                <div id="weatherWindIconDiv" class="weatherSubClass hide">
+                    <div class="weatherTextClass">Sturm</div>
+                    <img src="img/wind.png" class="weatherImageClass" alt="Wind">
+                </div>
+
+                <div id="weatherLullIconDiv" class="weatherSubClass hide">
+                    <div class="weatherTextClass">Flaute</div>
+                    <img src="img/loll.png" class="weatherImageClass" alt="Flaute">
+                </div>
             </div>
-            <div style="height:85%; display: flex">
-                <canvas id="chartLargeHistoryCanvas"></canvas>
+            <div id="SensorMainDiv" class="mainDivClass" style="flex-direction:column;width:75%; position:relative; box-sizing: border-box;">
+                <div style="display: flex; flex-direction: row; margin-top: 1vh; margin-bottom: 2vh;">
+                    <div style="height:6vmin; display: flex; margin-left:auto; margin-right:auto"><img src="img/td_sz.svg" style="height:100%;width:100%" alt=""></div>
+                    <div style="height:6vmin; display: flex; margin-left:auto; margin-right:auto"><img src="img/PLEXIGLAS-in-jeder-Form.svg" style="height:100%;width:100%" alt=""></div>
+                    <div style="height:6vmin; display: flex; margin-left:auto; margin-right:auto"><img src="img/token_gelb.svg" style="height:100%;width:100% " alt=""></div>
+                </div>
+
+                <div style="display: flex; flex-direction: row; height:38vh">
+                    <div style="display: flex; flex-direction: column;">
+                        <div id="homeAssistantStatusFenster" style="margin-right:auto; margin-left: auto;padding-top: 0.5vh"> </div>
+                    </div>
+                    <table style="margin-top: 1.6vh; margin-right:auto; margin-left: auto; border-collapse: collapse; font-family:khand, Helvetica, Arial, sans-serif; font-size: 1.7vmin; font-weight: bold;">
+                        <tr style="border-bottom: 2px solid black;">
+                            <th style="border-right: 1px solid gray; padding-right: 10px; text-align: left">Sensor</th>
+                            <th style="padding-left: 10px;border-right: 1px solid gray; padding-right: 10px">°C</th>
+                            <th style="padding-left: 10px;border-right: 1px solid gray; padding-right: 10px">% rF </th>
+                            <th style="padding-left: 10px;">𝜏 °C</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;padding-right: 10px">Verarbeitung</td>
+                            <td id="tdVerarbeitungGrad" style="padding-left: 10px; border-right: 1px solid gray; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td id="tdVerarbeitungProzent" style="padding-left: 20px; border-right: 1px solid gray;border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td id="tdVerarbeitungTaupunkt" style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Zuschnitt Mitte</td>
+                            <td id="tdZuschnittMitteGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Zuschnitt Decke</td>
+                            <td id="tdZuschnittDeckeGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"> </td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Kino</td>
+                            <td id="tdKinoGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Draußen</td>
+                            <td id="tdDrauszenGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Halle Rolltor</td>
+                            <td id="tdHalleRolltorGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td id="tdHalleRolltorProzent" style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td id="tdHalleRolltorTaupunkt" style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Halle Laser</td>
+                            <td id="tdHalleLaserGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Halle Laser Decke</td>
+                            <td id="tdHalleLaserDeckeGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr>
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Kleberaum</td>
+                            <td id="tdKleberaum" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                    </table>
+                </div>
+                <div style="position: absolute; right:5px; font-size: 1.6vmin; bottom: 5px" id="lastrefresh"></div>
             </div>
+
         </div>
-        <div id="inputOutputTimeMainDiv" class="mainDivClass" style="width: 50%; position: relative;">
-            <div id="Datum" style="right: 2vmin; top:2vmin;font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder; position: absolute"></div>
-            <div id="Uhrzeit" style="text-align: center;font-family:khand, Helvetica, Arial, sans-serif; font-size: 26vmin; top: -7vmin; font-weight: bolder; left: 3vmin; position: absolute"></div>
-            <table style="width: 32vw;height:15vh;position: absolute;left: calc(25vw - 14.5vw); bottom:0">
-                <tr>
-                    <td style="width:8vw;height:5vh;text-align: center">
-                        <div id="pvValueDiv" style="font-size: 3vmin; font-weight: bold;line-height:5px"></div>
-                    </td>
-                    <td style="width:4vw;height:5vh;text-align: center">
-
-                    </td>
-                    <td style="width:8vw;height:5vh;text-align: center">
-                        <div id="loadValueDiv" style="font-size: 3vmin; font-weight: bold; line-height:5px"></div>
-                    </td>
-                    <td style="width:4vw;height:5vh;text-align: center">
-
-                    </td>
-                    <td style="width:8vw;height:5vh;text-align: center">
-                        <div id="gridValueDiv" style="font-size: 3vmin; font-weight: bold;line-height:5px"></div>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td style="width:8vw;height:10vh;text-align: center">
-                        <img id="ActivePVImg" src="img/PvActive.svg" style="height:100%;width:100%; display: none" alt="">
-                        <img id="InactivePV" src="img/PvInactive.svg" style="height:100%;width:100%; display: none" alt="">
-                    </td>
-                    <td style="width:4vw;height:10vh;text-align: center">
-                        <img id="pvArrowImg" src="img/GreenArrowRight.svg" style="height:100%;width:100%; display: none" alt="">
-                    </td>
-                    <td style="width:8vw;height:10vh;text-align: center">
-                        <img id="ProductionActiveImg" src="img/ProductionActive.svg" style="height:100%;width:100%; display: none" alt="">
-                        <img id="ProductionInActiveImg" src="img/ProductionInActive.svg" style="height:100%;width:100%; display: none" alt="">
-                    </td>
-                    <td style="width:4vw;height:10vh;text-align: center">
-                        <img id="gridArrowLeftImg" src="img/OrangeArrowLeft.svg" style="height:100%;width:100%; display: none" alt="">
-                        <img id="gridArrowRightImg" src="img/GreenArrowRight.svg" style="height:100%;width:100%; display: none" alt="">
-                    </td>
-                    <td style="width:8vw;height:10vh;text-align: center">
-                        <img id="ActiveNetImg" src="img/GridNetActiveNet.svg" style="height:100%;width:100%; display: none" alt="">
-                        <img id="InactiveNetImg" src="img/GridNetInactiveNet.svg" style="height:100%;width:100%; display: none" alt="">
-                    </td>
-                </tr>
-            </table>
+        <div id="mainRightLowerPartDiv" style="display: flex; flex-direction: row; height: 50%; width: 100%; box-sizing: border-box;">
+            <div id="askiDataDiv" class="mainDivClass" style="width: 25%; display: block; flex-direction: row;; box-sizing: border-box;">
+            </div>
+            <div id="inputOutputTimeMainDiv" class="mainDivClass" style="width: 75%; display: flex; flex-direction: column; position: relative; box-sizing: border-box;">
+                <div id="Uhrzeit" style="text-align: center;font-family:khand, Helvetica, Arial, sans-serif; font-size: 26vmin; font-weight: bolder; position: relative"></div>
+                <div id="DatumAll" style="display: flex; flex-direction: row;">
+                    <div id="DatumLeft" style="display: flex; flex-direction: column; width:50%">
+                        <div id="DatumNumeric" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder"></div>
+                        <div id="DatumMonth" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder"></div>
+                    </div>
+                    <div id="DatumRight" style="display: flex; flex-direction: column; width:50%">
+                        <div id="DatumWeekday" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder; padding-right: 4vmin"></div>
+                        <div id="DatumKw" style="font-family:khand, Helvetica, Arial, sans-serif; font-size: 5vmin; text-align: right;font-weight: bolder; padding-right: 4vmin"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
-	const currentPowerFlowDownloaderUrl = "currentPowerFlowDownloader.php";
-	const powerDetailsDownloaderUrl = "powerDetailsDownloader.php";
 	const timeDownloaderUrl = "timeDownloader.php";
     const verarbeitungTempFeuchtDownloaderUrl = "tempFeuchtDownloaderVerarbeitung.php"
     const zuschnittTempDownloaderUrl = "tempDownloaderZuschnitt.php"
@@ -222,6 +208,7 @@
     const halleLaserKleberaumTempDownloaderUrl = "tempDownloaderHalleLaserKleberaum.php"
     const homeAssistantStatusFensterDownloaderUrl = "homeAssistantStates.php";
     const statusWetterDownloaderUrl = "statusDownloaderWetter.php";
+    const askiDownloaderUrl = "askiCaller.php";
 
 	var currentPowerUnit;
 	var gridStatus;
@@ -239,20 +226,6 @@
 	var timeUnitPowerDetails;
 	var powerUnitPowerDetails;
 	var historyLastTimeUpdateView;
-	
-	var chartPie = null;
-	var chartBar = null;
-	var chartLargeHistory = null;
-	var chartSmallHistory = null;
-		
-	var largeHistoryDataStructure = [];
-	var smallHistoryDataStructure = [];
-
-    var lastSuccessfullPowerDetailsDownload = new Date().getTime();
-    var lastSuccessfulCurrentPowerFlowDownload = new Date().getTime();
-	
-	currentPowerFlowDownloader();
-	setInterval(currentPowerFlowDownloader, 20000); // 20 Sekunden
 
     lanInfoDownloader();
     setInterval(lanInfoDownloader, 3000); // 3 Sekunden
@@ -260,11 +233,11 @@
     dateTimeView();
     setInterval(dateTimeView, 2000); // 2 Sekunden
 
-	powerDetailsDownloader();
-	setInterval(powerDetailsDownloader, 1000 * 60 * 20); // 20 Minuten
-
     statusWetterDownloader();
     setInterval(statusWetterDownloader, 5000); // 5 Sekunden
+
+    loadAskiData();
+    setInterval(loadAskiData, 5000); // 5 Sekunden
 
     setTimeout(reloadPage, 3720000); // reload complete page every 62 minutes...
 
@@ -282,61 +255,6 @@
             window.location.href = window.location.href;
         }
     }
-
-    function powerDetailsDownloader() {
-        let currentdate = new Date();
-        var $start = getYears(currentdate) + "-" + getMonths(currentdate) + "-" + getDays(currentdate) + "%2005:44:00";
-        var $end = getYears(currentdate) + "-" + getMonths(currentdate) + "-" + getDays(currentdate) + "%20" + getHours(currentdate) + ":" + getMinutes(currentdate) + ":" + getSeconds(currentdate);
-        historyLastTimeUpdateView = getHours(currentdate) + ":" + getMinutes(currentdate) + " " + getDays(currentdate) + "." + getMonths(currentdate) + "." + getYears(currentdate);
-
-        var powerDetailsDownloaderUrlWithTime = powerDetailsDownloaderUrl + "?start=" + $start + "&end=" + $end;
-        jQuery.getJSON(powerDetailsDownloaderUrlWithTime, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
-            }
-
-            lastSuccessfullPowerDetailsDownload = new Date().getTime();
-            //console.log("Number of calls PowerDetails: " + ++countPowerDetails);
-            timeUnitPowerDetails = json.powerDetails.timeUnit;
-            powerUnitPowerDetails = json.powerDetails.unit
-
-            for (const meter of json.powerDetails.meters) {
-                var metertype = meter.type.toLowerCase();
-                for (const value of meter.values) {
-                    if ((typeof value !== 'undefined' && value)
-                        && (typeof value.date !== 'undefined' && value.date)
-                        && (typeof value.value !== 'undefined')) {
-
-                            let time = value.date.substring(11, 16);
-                            let valueLocal = (!(value.value)) ? 0 : value.value;
-
-                            if (!(time in largeHistoryDataStructure)) {
-                                var lineValues = [];
-                                lineValues["production"] = 0;
-                                lineValues["consumption"] = 0;
-                                lineValues["purchased"] = 0;
-                                lineValues["selfconsumption"] = 0;
-                                lineValues["feedin"] = 0;
-                                largeHistoryDataStructure[time] = lineValues;
-                            }
-
-                            largeHistoryDataStructure[time][metertype] = valueLocal;
-                    }
-                }
-            }
-
-            // PV == Production: 36894.0
-            // Exportieren == FeedIn: 0.0
-            // Verbrauch == Load == Consumption: 49430.676
-            // Importieren == Purchased: 12536.675
-            // Verbraucht von PV == SelfConsumption: 36894.0
-
-            drawLargeHistory();
-
-        }).fail(function(a, b, c) {
-             console.log("error " + a + b + c + "   used Url:" + powerDetailsDownloaderUrlWithTime);
-        });
-	}
 
     function statusWetterDownloader() {
         console.log("statusWetterDownloader triggered...");
@@ -372,15 +290,12 @@
     }
 
     function dateTimeView() {
-        let currentdate = new Date();
-        let zeit = getHours(currentdate) + ":" + getMinutes(currentdate);
-        let datum = getDays(currentdate) + "." + getMonths(currentdate) + "." +getYears(currentdate) + "<br>" +
-            getDays(currentdate) + ". " + getMonthName(currentdate).substring(0, 3) + "  " +getYears(currentdate) + "<br>" +
-            getDayOfWeek(currentdate) + "<br>" +
-            "KW-" + getWeek(currentdate);
-
-        jQuery("#Uhrzeit").html(zeit);
-        jQuery("#Datum").html(datum);
+        let currentDate = new Date();
+        document.getElementById("Uhrzeit").innerHTML = `${getHours(currentDate)}:${getMinutes(currentDate)}`;
+        document.getElementById("DatumNumeric").innerHTML = getDays(currentDate) + "." + getMonths(currentDate) + "." +getYears(currentDate);
+        document.getElementById("DatumMonth").innerHTML = getDays(currentDate) + ". " + getMonthName(currentDate).substring(0, 3) + "  " +getYears(currentDate);
+        document.getElementById("DatumWeekday").innerHTML = getDayOfWeek(currentDate);
+        document.getElementById("DatumKw").innerHTML = "KW-" + getWeek(currentDate);
     }
 
     function lanInfoDownloader() {
@@ -437,7 +352,189 @@
         });
     }
 
-	function currentPowerFlowDownloader() {
+    async function loadAskiData() {
+        try {
+            const data = await fetchJsonSafe(askiDownloaderUrl);
+            let ok = data.ok;
+            if (!ok) {
+                document.getElementById("askiDataDiv").innerHTML = "Daten vom Aski nicht OK<br>🤷🤦‍♀️🤦‍♂️🙈";
+            }
+
+            const askiServerTime = getTimeFromUtcTimestamp(data.timestamp);
+            let gridPower = data?.grid?.power_kw ?? "not available";
+            let pvPowerTotal = data?.pv?.power_kw ?? "not available";
+            let batteryStateOfCharge = data?.battery?.soc_percent ?? "not available";
+            let batteryCurrentPower = data?.battery?.power_kw ?? "not available";
+            const consumptionWithoutWallboxes = data?.consumption?.without_wallboxes_kw ?? "not available";
+            const totalConsumptionWithWallboxes = data?.consumption?.total_kw ?? "not available";
+
+            const inverters = data?.pv?.sources_kw ?? {};
+            let inverterOutputs = [];
+            if (inverters && typeof inverters === "object") {
+                for (const [inverterKey, rawPowerKw] of Object.entries(inverters)) {
+                    const powerKw = typeof rawPowerKw === "number" && Number.isFinite(rawPowerKw) ? rawPowerKw : 0;
+                    inverterOutputs.push([inverterKey, powerKw + " kw"]);
+                }
+            }
+
+            let wallboxenOutputs = [];
+            const wallboxen = data?.wallboxes?.items ?? [];
+            for (const wallBox of wallboxen) {
+                if (!wallBox || typeof wallBox !== "object") continue;
+
+                const id = wallBox.id ?? null;
+                const name = wallBox.name ?? "Unbekannte Wallbox";
+                const status = wallBox.status ?? "Unbekannt";
+                const powerKw = typeof wallBox.power_kw === "number" ? wallBox.power_kw : 0;
+                const sessionKwh = typeof wallBox.session_kwh === "number" ? wallBox.session_kwh : 0;
+                const totalKwh = typeof wallBox.total_kwh === "number" ? wallBox.total_kwh : 0;
+                const maxCurrentA = typeof wallBox.max_current_a === "number" ? wallBox.max_current_a : 0;
+                wallboxenOutputs.push([name, powerKw + " kw"]);
+            }
+
+            let html = "<h2 style='text-align: center; font-family:khand, Helvetica, Arial, sans-serif;'> Aktuelle Stromdaten </h2>";
+
+            html += "<table id='askiValuesTable'><tbody>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Verbrauch excl. Wallboxen" + "</td>" + "<td class='aski-value-td'>" + consumptionWithoutWallboxes + " kw" + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Verbrauch incl. Wallboxen" + "</td>" + "<td class='aski-value-td'>" + totalConsumptionWithWallboxes + " kw" + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Netzbezug" + "</td>" + "<td class='aski-value-td'>" + gridPower + " kw" + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "PV-Leistung" + "</td>" + "<td class='aski-value-td'>" + pvPowerTotal + " kw" + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Wechselrichter"  + "</td>" + "<td class='aski-value-td'></td>";
+            html += "</tr>";
+            for (const inverterOutput of inverterOutputs) {
+                html += "<tr class='aski-row'>";
+                html += "<td class='aski-label-td' style='padding-left: 2vw'>" + inverterOutput[0] + "</td>" + "<td class='aski-value-td'>" + inverterOutput[1] + "</td>";
+                html += "</tr>";
+            }
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Batterie Ladestand" + "</td>" + "<td class='aski-value-td'>" + batteryStateOfCharge + " %" + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Batterie " + (batteryCurrentPower > 0 ? "<span style='color: darkred'>Entl</span>" : "L") + "adeleistung" + "</td>" + "<td class='aski-value-td'>" + Math.abs(batteryCurrentPower) + " kw" + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Wallboxen"  + "</td>" + "<td class='aski-value-td'></td>";
+            html += "</tr>";
+
+            for (const wallboxenOutput of wallboxenOutputs) {
+                html += "<tr class='aski-row'>";
+                html += "<td class='aski-label-td' style='padding-left: 2vw'>" + wallboxenOutput[0] + "</td>" + "<td class='aski-value-td'>" + wallboxenOutput[1] + "</td>";
+                html += "</tr>";
+            }
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Aski Serverzeit" + "</td>" + "<td class='aski-value-td'>" + askiServerTime + "</td>";
+            html += "</tr>";
+
+            html += "<tr class='aski-row'>";
+            html += "<td class='aski-label-td'>" + "Last Reload" + "</td>" + "<td class='aski-value-td'>" + getCurrentClientTime() + "</td>";
+            html += "</tr>";
+
+            html += "</tbody></table>";
+            document.getElementById("askiDataDiv").innerHTML = html;
+        } catch (err) {
+            console.error('Fehler beim Laden:', err.message);
+            document.getElementById("askiDataDiv").innerHTML = "Fehler beim Laden der Daten vom Aski: " + err.message;
+        }
+    }
+
+    function getTimeFromUtcTimestamp(timestamp, fallback = "") {
+        if (typeof timestamp !== "string" || timestamp.trim() === "") {
+            return fallback;
+        }
+
+        const date = new Date(timestamp);
+
+        // Prüft, ob ein gültiges Datum geparst wurde (ungültig -> getTime() ist NaN)
+        if (Number.isNaN(date.getTime())) {
+            return fallback;
+        }
+
+        const hh = String(date.getHours()).padStart(2, "0");
+        const mm = String(date.getMinutes()).padStart(2, "0");
+        const ss = String(date.getSeconds()).padStart(2, "0");
+
+        return `${hh}:${mm}:${ss}`;
+    }
+
+    function getCurrentClientTime() {
+        const date = new Date();
+
+        const hh = String(date.getHours()).padStart(2, "0");
+        const mm = String(date.getMinutes()).padStart(2, "0");
+        const ss = String(date.getSeconds()).padStart(2, "0");
+
+        return `${hh}:${mm}:${ss}`;
+    }
+
+    /**
+     * Ruft JSON-Daten fehlertolerant von einer URL ab (inkl. Timeout & HTTP-Check).
+     *
+     * @param {string} url - Die Ziel-URL
+     * @param {object} options - Optionale fetch-Optionen (z.B. method, headers, body)
+     * @param {number} timeoutMs - Timeout in Millisekunden (Standard: 8000ms)
+     * @returns {Promise<any>} Das geparste JSON-Objekt
+     */
+    async function fetchJsonSafe(url, options = {}, timeoutMs = 8000) {
+        // 1. Timeout-Steuerung aufsetzen (bricht den Request ab, wenn der Server hängt)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+        try {
+            const response = await fetch(url, {
+                ...options,
+                signal: controller.signal,
+                headers: {
+                    'Accept': 'application/json',
+                    ...options.headers
+                }
+            });
+
+            // 2. Prüfen, ob der HTTP-Status im Erfolgsbereich (200-299) liegt
+            // (fetch wirft bei 404 oder 500 standardmäßig KEINEN Fehler!)
+            if (!response.ok) {
+                throw new Error(`HTTP-Fehler! Status: ${response.status} (${response.statusText})`);
+            }
+
+            // 3. Sicherstellen, dass auch wirklich JSON zurückkommt (verhindert SyntaxError bei HTML-Fehlerseiten)
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                throw new TypeError(`Ungültiges Format: Erwartet wurde JSON, erhalten wurde "${contentType}"`);
+            }
+
+            // 4. JSON parsen und zurückgeben
+            return await response.json();
+
+        } catch (error) {
+            // Unterscheiden, ob es ein Timeout oder ein echter Netzwerk-/Parse-Fehler war
+            if (error.name === 'AbortError') {
+                throw new Error(`Zeitüberschreitung: Der Server hat nicht innerhalb von ${timeoutMs}ms geantwortet.`);
+            }
+            throw error; // Fehler an den Aufrufer weiterreichen
+        } finally {
+            // Timer immer sauber aufräumen
+            clearTimeout(timeoutId);
+        }
+    }
+
+function currentPowerFlowDownloader() {
 		jQuery.getJSON(currentPowerFlowDownloaderUrl, function(json) {
             if (Object.hasOwn(json, "error")) {
                 return;
@@ -657,304 +754,6 @@
             return result;
         }
     }
-
-	function drawCurrrentViews() {
-		drawBar();
-		drawPie();
-        drawSmallHistory();
-		adaptOverview();
-	}
-	
-	function overage() {
-		const overageViaPower = parseFloat(pvPower) > parseFloat(loadPower);
-		if (overageVar != null && overageViaPower !== overageVar) {
-			console.log("Error 1\r\noverageViaPower: " + overageViaPower + "\r\noverageVar: " + overageVar);
-		}
-		return overageVar;
-	}
-	
-	function drawBar() {
-		  const data = {
-			labels: [
-				'PV',
-				'Verbrauch',
-				'Stromnetz',
-			  ],
-			/*borderWidth: 1,*/
-			datasets: [{
-			  label: "",
-			  backgroundColor: [
-				  'rgba(144, 238, 144, 0.5)',
-				  'rgba(255, 255, 224, 0.5)',
-				  'rgba(205, 92, 92, 0.5)'],
-			  borderColor: [
-				  'rgb(0, 238, 0)',
-				  'rgb(255, 255, 0, 64)',
-				  'rgb(255, 0, 0)'],
-			  borderWidth: 1,
-			  data: [pvPower, loadPower, overage() ? ("-" + gridPowerGlobal) : gridPowerGlobal],
-			  fill: 'none',
-			}]
-		  };
-
-
-		  const config = {
-			  type: 'bar',
-			  data: data,
-			  /*borderWidth: 1,*/
-			  options: {
-				maintainAspectRatio: false,
-				scales: {
-				  y: {
-					beginAtZero: true,
-				  }
-				},
-				animation: {
-				   duration: false,
-				}
-			  },
-			};
-		
-		if (chartBar != null) {
-			chartBar.destroy();
-		}
-		
-		chartBar = new Chart(document.getElementById('chartBarCanvas').getContext('2d'), config);
-        document.getElementById('OverviewBarInfoDiv').innerHTML = "Übersicht - Einheit = [" + currentPowerUnit + "]" + " - last Update= " + timeStampCurrentPowerFlow;
-	}
-	
-	function drawPie() {
-		var labels;
-		if (overage()) {
-			labels = [
-				'PV',
-			  ];
-		} else {
-			labels = [
-				'PV',
-				'Stromnetz',
-            ];
-		}
-
-		var datadata;
-		if (overage()) {
-			datadata = [loadPower];
-		} else {
-			datadata = [pvPower, gridPowerGlobal];
-		}
-		
-
-		  const data = {
-			labels: labels,
-			datasets: [{
-			  label: 'Verbrauchsanteile',
-			  backgroundColor: [
-				  'rgba(144, 238, 144, 0.5)',
-				  'rgba(205, 92, 92, 0.5)'],
-			  borderColor: [
-				  'rgb(0, 238, 0)',
-				  'rgb(255, 0, 0)'],
-			  data: datadata,
-			  fill: 'none',
-			}]
-		  };
-
-		  const config = {
-			  type: 'pie',
-			  data: data,
-			  options: {
-				maintainAspectRatio: false,
-				animation: {
-					duration: false
-				}
-			  },
-			};
-		
-		if (chartPie != null) {
-			chartPie.destroy();
-		}
-		
-		chartPie = new Chart(document.getElementById('chartPieCanvas').getContext('2d'), config);
-	}
-
-    function drawSmallHistory() {
-        var times = Object.keys(smallHistoryDataStructure);
-        times.sort;
-
-        var historyProductionValues = [];
-        var historyVerbrauchValues = [];
-        var historyImportValues = [];
-
-        for (const time of times){
-            var timeEntry = smallHistoryDataStructure[time];
-            let overage = timeEntry["overage"];
-            let gridPwr = timeEntry["gridPower"];
-            historyImportValues.push(overage ? (-1 * gridPwr) : gridPwr);
-            historyVerbrauchValues.push(timeEntry["loadPower"]);
-            historyProductionValues.push(timeEntry["pvPower"]);
-        }
-
-        const data = {
-            labels: times,
-            datasets: [{
-                label: 'PV Produktion',
-                backgroundColor: 'rgb(144, 238, 144)',
-                borderColor: 'rgb(0, 255, 0)',
-                data: historyProductionValues,
-                fill: 'none',
-            },{
-                label: 'Verbrauch gesamt',
-                backgroundColor: 'rgb(255, 255, 224)',
-                borderColor: 'rgb(255, 255, 0)',
-                data: historyVerbrauchValues,
-                fill: 'none',
-            },{
-                label: 'Netz Import/Export',
-                backgroundColor: 'rgb(205, 92, 92)',
-                borderColor: 'rgb(255, 0, 0)',
-                data: historyImportValues,
-                fill: 'none',
-            }]
-        };
-
-        const config = {
-            type: 'line',
-            data: data,
-            options : {
-                maintainAspectRatio: false,
-                animation: {
-                    duration: false,
-                }
-            }
-        };
-
-        if (chartSmallHistory != null) {
-            chartSmallHistory.destroy();
-        }
-
-        chartSmallHistory = new Chart(document.getElementById('chartSmallHistoryCanvas').getContext('2d'), config);
-        document.getElementById('smallHistoryInfoDiv').innerHTML = "Kurze genaue History - Einheit = [" + currentPowerUnit + "] ";
-    }
-
-	function drawLargeHistory() {
-		  var times = Object.keys(largeHistoryDataStructure);
-		  times.sort;
-		  
-		  var historyProductionValues = [];
-		  var historyVerbrauchValues = [];
-		  var historyImportValues = [];
-		  var historyVerwendetenPVStromValues = [];
-		  var historyExportiertenPVStromValues = [];
-		  
-		  for (const time of times){
-			  var timeEntry = largeHistoryDataStructure[time];
-		      historyProductionValues.push(timeEntry["production"]);
-			  historyVerbrauchValues.push(timeEntry["consumption"]);
-			  historyImportValues.push(timeEntry["purchased"]);
-			  historyVerwendetenPVStromValues.push(timeEntry["selfconsumption"]);
-			  historyExportiertenPVStromValues.push(timeEntry["feedin"]);
-		  }
-		  
-		  const data = {
-			labels: times, /*historyProductionLabels, */
-			datasets: [{
-			  label: 'PV Produktion',
-			  backgroundColor: 'rgb(144, 238, 144)',
-			  borderColor: 'rgb(0, 255, 0)',
-			  data: historyProductionValues,
-			  fill: 'none',
-			},{
-			  label: 'Verbrauch gesamt',
-			  backgroundColor: 'rgb(255, 255, 224)',
-			  borderColor: 'rgb(255, 255, 0)',
-			  data: historyVerbrauchValues,
-			  fill: 'none',
-			},{
-			  label: 'import vom Netz',
-			  backgroundColor: 'rgb(205, 92, 92)',
-			  borderColor: 'rgb(255, 0, 0)',
-			  data: historyImportValues,
-			  fill: 'none',
-			},{
-			  label: 'Verbrauchten PV Strom',
-			  backgroundColor: 'rgb(64,224,208)',
-			  borderColor: 'rgb(0,206,209)',
-			  data: historyVerwendetenPVStromValues,
-			  fill: 'none',
-			},{
-			  label: 'Exportierten PV Strom',
-			  backgroundColor: 'rgb(173,216,230)',
-			  borderColor: 'rgb(0, 0, 255)',
-			  data: historyExportiertenPVStromValues,
-			  fill: 'none',
-			}]
-		  };
-
-		  const config = {
-			type: 'line',
-			data: data,
-			options : {
-				maintainAspectRatio: false,
-				animation: {
-					duration: false,
-				}
-			}
-		  };
-		
-		if (chartLargeHistory != null) {
-			chartLargeHistory.destroy();
-		}
-		
-		chartLargeHistory = new Chart(document.getElementById('chartLargeHistoryCanvas').getContext('2d'), config);
-		document.getElementById('largeHistoryInfoDiv').innerHTML = "Tages History - Einheit = [" + powerUnitPowerDetails + "] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Letztes Update: " + historyLastTimeUpdateView;
-	}
-	
-	function adaptOverview() {
-		document.getElementById('pvValueDiv').innerHTML = pvPower + " " + currentPowerUnit;
-		document.getElementById('loadValueDiv').innerHTML = loadPower + " " + currentPowerUnit;
-		document.getElementById('gridValueDiv').innerHTML = gridPowerGlobal + " " + currentPowerUnit;
-		
-		if (pvStatus === "Active") {
-			document.getElementById('ActivePVImg').style.display = "inline";
-			document.getElementById('InactivePV').style.display = "none";
-			document.getElementById('pvArrowImg').style.display = "inline";
-		} else {
-			document.getElementById('ActivePVImg').style.display = "none";
-			document.getElementById('InactivePV').style.display = "inline";
-			document.getElementById('pvArrowImg').style.display = "none";
-		}
-		
-		if (gridStatus === "Active") {
-			document.getElementById('ActiveNetImg').style.display = "inline";
-			document.getElementById('InactiveNetImg').style.display = "none";
-			
-			if (overage()) {
-				document.getElementById('gridArrowLeftImg').style.display = "none";
-				document.getElementById('gridArrowRightImg').style.display = "inline";
-			} else {
-				document.getElementById('gridArrowLeftImg').style.display = "inline";
-				document.getElementById('gridArrowRightImg').style.display = "none";
-			}
-			
-			
-		} else {
-			document.getElementById('ActiveNetImg').style.display = "none";
-			document.getElementById('InactiveNetImg').style.display = "inline";
-			document.getElementById('gridArrowLeftImg').style.display = "none";
-			document.getElementById('gridArrowRightImg').style.display = "none";
-		}
-		
-		if (loadStatus === "Active") {
-			document.getElementById('ProductionActiveImg').style.display = "inline";
-			document.getElementById('ProductionInActiveImg').style.display = "none";
-		} else {
-			document.getElementById('ProductionActiveImg').style.display = "none";
-			document.getElementById('ProductionInActiveImg').style.display = "inline";
-			document.getElementById('pvArrowImg').style.display = "none";
-			document.getElementById('gridArrowLeftImg').style.display = "none";
-			document.getElementById('gridArrowRightImg').style.display = "none";
-		}
-	}
 
     function getYears(date) {
         return date.getFullYear();

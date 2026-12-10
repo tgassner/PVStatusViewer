@@ -1,4 +1,9 @@
 <?php
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, max-age=0');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, OPTIONS');
+
 $urlTempVerarbeitungMitte = "http://172.31.93.53/rpc/Temperature.GetStatus?id=100";
 $urlTempVerarbeitungDecke = "http://172.31.93.53/rpc/Temperature.GetStatus?id=101";
 $urlTempVerarbeitungKino = "http://172.31.93.53/rpc/Temperature.GetStatus?id=102";

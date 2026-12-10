@@ -1,4 +1,10 @@
 <?php
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, max-age=0');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, OPTIONS');
+
 $urlTempVerarbeitung = "http://172.31.93.52/rpc/Temperature.GetStatus?id=100";
 $urlFeuchtVerarbeitung = "http://172.31.93.52/rpc/Humidity.GetStatus?id=100";
 

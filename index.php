@@ -346,7 +346,7 @@
     const zuschnittTempDownloaderUrl = "tempDownloaderZuschnitt.php"
     const zuschnittTempSaunaUrl = "tempDownloaderSauna.php"
     const halleDurchgangTempFeuchtDownloaderUrl = "tempFeuchtDownloaderHalleDurchgang.php"
-    const halleLaserKleberaumTempDownloaderUrl = "tempDownloaderHalleLaserKleberaum.php"
+    const halleLaserTempDownloaderUrl = "tempDownloaderHalleLaserKleberaum.php"
     const homeAssistantStatusFensterDownloaderUrl = "homeAssistantStates.php";
     const statusWetterDownloaderUrl = "statusDownloaderWetter.php";
     const askiDownloaderUrl = "askiCaller.php";
@@ -368,11 +368,11 @@
 	var powerUnitPowerDetails;
 	var historyLastTimeUpdateView;
 
-    lanInfoDownloader();
-    setInterval(lanInfoDownloader, 3000); // 3 Sekunden
+    homeAssistantInfoDownloader();
+    setInterval(homeAssistantInfoDownloader, 3000); // 3 Sekunden
 
-    currentPowerFlowDownloader();
-    setInterval(currentPowerFlowDownloader, 20000); // 20 Sekunden
+    loadShellyData();
+    setInterval(loadShellyData, 8000); // 8 Sekunden
 
     dateTimeView();
     setInterval(dateTimeView, 2000); // 2 Sekunden
@@ -388,7 +388,7 @@
     let currentdate = new Date();
     let timeStampLastReload = getHours(currentdate) + ":" + getMinutes(currentdate) + ":" + getSeconds(currentdate);
 
-    jQuery("#lastrefresh").html("Last Reload:" + timeStampLastReload);
+    document.getElementById("lastrefresh").innerHTML = "Last Reload:" + timeStampLastReload;
 
     function reloadPage() {
         let nowMillis = new Date().getTime();
@@ -400,37 +400,36 @@
         }
     }
 
-    function statusWetterDownloader() {
-        console.log("statusWetterDownloader triggered...");
-        jQuery.getJSON(statusWetterDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
+    async function statusWetterDownloader() {
+        try {
+            document.getElementById("weatherRainIconDiv").classList.add("hide");
+            document.getElementById("weatherDryIconDiv").classList.add("hide");
+            document.getElementById("weatherWindIconDiv").classList.add("hide");
+            document.getElementById("weatherLullIconDiv").classList.add("hide");
+            const data = await fetchJsonSafe(statusWetterDownloaderUrl);
+            if (data) {
+                let regen = data.regen;
+                let wind = data.wind;
+
+                if (regen) {
+                    document.getElementById("weatherRainIconDiv").classList.remove("hide");
+                    document.getElementById("weatherDryIconDiv").classList.add("hide");
+                } else {
+                    document.getElementById("weatherRainIconDiv").classList.add("hide");
+                    document.getElementById("weatherDryIconDiv").classList.remove("hide");
+                }
+
+                if (wind) {
+                    document.getElementById("weatherWindIconDiv").classList.remove("hide");
+                    document.getElementById("weatherLullIconDiv").classList.add("hide");
+                } else {
+                    document.getElementById("weatherWindIconDiv").classList.add("hide");
+                    document.getElementById("weatherLullIconDiv").classList.remove("hide");
+                }
             }
-
-            let regen = json.regen;
-            let wind = json.wind;
-
-            //console.log(" Wetter: regen=" + regen + " wind=" + wind);
-
-            if (regen) {
-                document.getElementById("weatherRainIconDiv").classList.remove("hide");
-                document.getElementById("weatherDryIconDiv").classList.add("hide");
-            } else {
-                document.getElementById("weatherRainIconDiv").classList.add("hide");
-                document.getElementById("weatherDryIconDiv").classList.remove("hide");
-            }
-
-            if (wind) {
-                document.getElementById("weatherWindIconDiv").classList.remove("hide");
-                document.getElementById("weatherLullIconDiv").classList.add("hide");
-            } else {
-                document.getElementById("weatherWindIconDiv").classList.add("hide");
-                document.getElementById("weatherLullIconDiv").classList.remove("hide");
-            }
-
-        }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + statusWetterDownloaderUrl);
-        });
+        } catch (err) {
+            console.error('Fehler beim Laden von ' + statusWetterDownloaderUrl + ':', err.message);
+        }
     }
 
     function dateTimeView() {
@@ -442,7 +441,7 @@
         document.getElementById("DatumKw").innerHTML = "KW-" + getWeek(currentDate);
     }
 
-    function lanInfoDownloader() {
+    function homeAssistantInfoDownloader() {
         jQuery.getJSON(homeAssistantStatusFensterDownloaderUrl, function(json) {
             if (Object.hasOwn(json, "error")) {
                 jQuery("#homeAssistantStatusFenster").html("");
@@ -705,89 +704,12 @@
         return Math.round((tt + Number.EPSILON) * 100) / 100;
     }
 
-    function currentPowerFlowDownloader() {
-        jQuery.getJSON(verarbeitungTempFeuchtDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
-            }
-
-            let temp = json.tmp;
-            let feucht = json.feucht;
-
-            jQuery("#tdVerarbeitungGrad").html(temp);
-            jQuery("#tdVerarbeitungProzent").html(feucht);
-            jQuery("#tdVerarbeitungTaupunkt").html(calcTaupunkt(temp, feucht));
-
-            jQuery("#TempFeuchtVerarbeitung").html("Verarbeitung: Temperatur: " + temp + "°C" + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; rel. Luftfeuchtigkeit: " + feucht + "%");
-        }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + verarbeitungTempFeuchtDownloaderUrl);
-        });
-
+    function loadShellyData() {
         loadSaunaData();
-
-        jQuery.getJSON(zuschnittTempDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
-            }
-
-            let tempMitte = json.tmpMitte;
-            let tempDecke = json.tmpDecke;
-            let tempKino = json.tmpKino;
-            let tempAussen = json.tmpAussen;
-
-            jQuery("#tdZuschnittMitteGrad").html(tempMitte);
-            jQuery("#tdZuschnittDeckeGrad").html(tempDecke);
-            jQuery("#tdKinoGrad").html(tempKino);
-            jQuery("#tdDrauszenGrad").html(tempAussen);
-
-            if (tempAussen >= 30.0) {
-                document.getElementById("tdDrauszenGrad").style.backgroundColor = "#ff474c";
-            } else if (tempAussen <= 15) {
-                document.getElementById("tdDrauszenGrad").style.backgroundColor = "#eaf6f9";
-            } else {
-                document.getElementById("tdDrauszenGrad").style.backgroundColor = "#ffffff";
-            }
-
-            jQuery("#TempZuschnitt").html("Zuschnitt: Temperatur Mitte = " + tempMitte + "°C&nbsp;&nbsp;&nbsp;&nbsp;Decke = " + tempDecke + "°C<br>Temperatur Kino = " + tempKino + "°C<br>Temperatur Aussen = " + tempAussen + "°C   ");
-        }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + zuschnittTempDownloaderUrl);
-        });
-
-
-        jQuery.getJSON(halleDurchgangTempFeuchtDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
-            }
-
-            let temp = json.tmp;
-            let feucht = json.feucht;
-
-            jQuery("#tdHalleRolltorGrad").html(temp);
-            jQuery("#tdHalleRolltorProzent").html(feucht);
-            jQuery("#tdHalleRolltorTaupunkt").html(calcTaupunkt(temp, feucht));
-
-            jQuery("#TempFeuchtHalleDurchgang").html("Halle Rolltor: Temperatur: " + temp + "°C" + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; rel. Luftfeuchtigkeit: " + feucht + "%");
-        }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + verarbeitungTempFeuchtDownloaderUrl);
-        });
-
-        jQuery.getJSON(halleLaserKleberaumTempDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
-            }
-
-            let tmpHalleLaser = json.tmpHalleLaser;
-            let tmpKleberaum = json.tmpKleberaum;
-            let tmpHalleDecke = json.tmpHalleDecke;
-
-            jQuery("#tdHalleLaserGrad").html(tmpHalleLaser);
-            jQuery("#tdHalleLaserDeckeGrad").html(tmpHalleDecke);
-            jQuery("#tdKleberaum").html(tmpKleberaum);
-
-            jQuery("#TempHalleLaserKleberaum").html("Halle Laser Temperatur = " + tmpHalleLaser + "°C<br>Halle Laser Decke = " + tmpHalleDecke + "°C<br>Kleberaum = " + tmpKleberaum + "°C");
-        }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + zuschnittTempDownloaderUrl);
-        });
+        loadZuschnittData();
+        loadHalleRolltorData();
+        loadHalleLaserData();
+        //loadVerarbeitungData();
 	}
 
     async function loadSaunaData() {
@@ -796,11 +718,7 @@
             document.getElementById("tdSaunaZuluft").innerHTML = "";
             document.getElementById("tdSaunaDecke").innerHTML = "";
             document.getElementById("tdSaunaStromkasten").innerHTML = "";
-
             const data = await fetchJsonSafe(zuschnittTempSaunaUrl);
-            console.log("XXXXXXXXXXXXXXXXXXXXX");
-            console.log(data);
-            console.log("XXXXXXXXXXXXXXXXXXXXX");
             if (data) {
                 document.getElementById("tdSaunaAbluft").innerHTML = data?.tmpAbluft ?? "";
                 document.getElementById("tdSaunaZuluft").innerHTML = data?.tmpZuluft ?? "";
@@ -808,8 +726,104 @@
                 document.getElementById("tdSaunaStromkasten").innerHTML = data?.tmpStromkasten ?? "";
             }
         } catch (err) {
-            console.error('Fehler beim Laden:', err.message);
+            console.error('Fehler beim Laden von ' + zuschnittTempSaunaUrl + ':', err.message);
         }
+    }
+
+    async function loadZuschnittData() {
+        try {
+            document.getElementById("tdDrauszenGrad").style.backgroundColor = "#ffffff";
+            document.getElementById("tdZuschnittMitteGrad").innerHTML = "";
+            document.getElementById("tdZuschnittDeckeGrad").innerHTML = "";
+            document.getElementById("tdKinoGrad").innerHTML = "";
+            document.getElementById("tdDrauszenGrad").innerHTML = "";
+            const data = await fetchJsonSafe(zuschnittTempDownloaderUrl);
+            if (data) {
+                document.getElementById("tdZuschnittMitteGrad").innerHTML = data?.tmpMitte ?? "";
+                document.getElementById("tdZuschnittDeckeGrad").innerHTML = data?.tmpDecke ?? "";
+                document.getElementById("tdKinoGrad").innerHTML = data?.tmpKino ?? "";
+                document.getElementById("tdDrauszenGrad").innerHTML = data?.tmpAussen ?? "";
+
+                if (data?.tempAussen) {
+                    if (data?.tempAussen >= 30.0) {
+                        document.getElementById("tdDrauszenGrad").style.backgroundColor = "#ff474c";
+                    } else if (data?.tempAussen <= 15) {
+                        document.getElementById("tdDrauszenGrad").style.backgroundColor = "#eaf6f9";
+                    } else {
+                        document.getElementById("tdDrauszenGrad").style.backgroundColor = "#ffffff";
+                    }
+                }
+
+            }
+        } catch (err) {
+            console.error('Fehler beim Laden von ' + zuschnittTempDownloaderUrl + ':', err.message);
+        }
+    }
+
+    async function loadHalleRolltorData() {
+        try {
+            document.getElementById("tdHalleRolltorGrad").innerHTML = "";
+            document.getElementById("tdHalleRolltorProzent").innerHTML = "";
+            document.getElementById("tdHalleRolltorTaupunkt").innerHTML = "";
+            const data = await fetchJsonSafe(halleDurchgangTempFeuchtDownloaderUrl);
+            if (data) {
+                console.log(data);
+                document.getElementById("tdHalleRolltorGrad").innerHTML = data?.tmp ?? "";
+                document.getElementById("tdHalleRolltorProzent").innerHTML = data?.feucht ?? "";
+
+                if (Number.isFinite(data?.tmp) && Number.isFinite(data?.feucht)) {
+                    document.getElementById("tdHalleRolltorTaupunkt").innerHTML(calcTaupunkt(data.tmp, data.feucht));
+                }
+            }
+        } catch (err) {
+            console.error('Fehler beim Laden von ' + halleDurchgangTempFeuchtDownloaderUrl + ':', err.message);
+        }
+    }
+
+    async function loadVerarbeitungData() {
+        try {
+            document.getElementById("tdVerarbeitungGrad").innerHTML = "";
+            document.getElementById("tdVerarbeitungProzent").innerHTML = "";
+            document.getElementById("tdVerarbeitungTaupunkt").innerHTML = "";
+            const data = await fetchJsonSafe(verarbeitungTempFeuchtDownloaderUrl);
+            if (data) {
+                console.log(data);
+                document.getElementById("tdVerarbeitungGrad").innerHTML = data?.tmp ?? "";
+                document.getElementById("tdVerarbeitungProzent").innerHTML = data?.feucht ?? "";
+
+                if (Number.isFinite(data?.tmp) && Number.isFinite(data?.feucht)) {
+                    document.getElementById("tdVerarbeitungTaupunkt").innerHTML(calcTaupunkt(data.tmp, data.feucht));
+                }
+            }
+        } catch (err) {
+            console.error('Fehler beim Laden von ' + verarbeitungTempFeuchtDownloaderUrl + ':', err.message);
+        }
+    }
+
+    async function loadHalleLaserData() {
+        try {
+            document.getElementById("tdHalleLaserGrad").innerHTML = "";
+            document.getElementById("tdHalleLaserDeckeGrad").innerHTML = "";
+            //document.getElementById("tdKleberaum").innerHTML = "";
+            const data = await fetchJsonSafe(halleLaserTempDownloaderUrl);
+            if (data) {
+                document.getElementById("tdHalleLaserGrad").innerHTML = data?.tmpHalleLaser ?? "";
+                document.getElementById("tdHalleLaserDeckeGrad").innerHTML = data?.tmpKleberaum ?? "";
+                //document.getElementById("tdKleberaum").innerHTML = data?.tmpHalleDecke ?? "";
+            }
+        } catch (err) {
+            console.error('Fehler beim Laden von ' + halleLaserTempDownloaderUrl + ':', err.message);
+        }
+    }
+
+    function isValidNumber(value) {
+        if (typeof value === "number") {
+            return Number.isFinite(value);
+        }
+        if (typeof value === "string" && value.trim() !== "") {
+            return Number.isFinite(Number(value));
+        }
+        return false;
     }
 
     /**

@@ -170,6 +170,16 @@
             line-height: 1.1;
             padding-right: 2vw;
         }
+
+        .fan-rotor-spin {
+            transform-origin: 32px 32px;
+            animation: fan-spin 1.2s linear infinite;
+        }
+
+        @keyframes fan-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body style="margin: 0.7vmin;">
@@ -283,26 +293,54 @@
                         <tr style="border-bottom: 1px solid gray;">
                             <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Abluft</td>
                             <td id="tdSaunaAbluft" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; "></td>
+                            <td rowspan="4" colspan="2" style="padding-left: 20px; border-right: 0 solid gray; padding-right: 10px; border-bottom: 0 solid gray;">
+                                <svg id="fan-stopped" style="display:none" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lüfter aus">
+                                    <!-- Äußerer Ring -->
+                                    <circle cx="32" cy="32" r="27" stroke="#94A3B8" stroke-width="3" fill="#F1F5F9" />
+                                    <!-- Lüfterblätter (ruhig, leicht versetzt) -->
+                                    <path d="M32 27C27 14 16 16 17 26C18 32 25 32 28 31" fill="#64748B" />
+                                    <path d="M37 32C50 27 48 16 38 17C32 18 32 25 33 28" fill="#64748B" />
+                                    <path d="M32 37C37 50 48 48 47 38C46 32 39 32 36 33" fill="#64748B" />
+                                    <path d="M27 32C14 37 16 48 26 47C32 46 32 39 31 36" fill="#64748B" />
+                                    <!-- Nabe -->
+                                    <circle cx="32" cy="32" r="6" fill="#475569" />
+                                    <circle cx="32" cy="32" r="2.5" fill="#E2E8F0" />
+                                </svg>
+
+                                <svg id="fan-running" style="display:none" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lüfter läuft">
+                                    <!-- Äußerer Ring -->
+                                    <circle cx="32" cy="32" r="27" stroke="#16A34A" stroke-width="3" fill="#F0FDF4" />
+                                    <!-- Drehende Blätter -->
+                                    <g class="fan-rotor-spin">
+                                        <path d="M32 27C26 12 14 15 16 26C17 32 25 32 28 31" fill="#22C55E" />
+                                        <path d="M37 32C52 26 49 14 38 16C32 17 32 25 33 28" fill="#22C55E" />
+                                        <path d="M32 37C38 52 50 49 48 38C47 32 39 32 36 33" fill="#22C55E" />
+                                        <path d="M27 32C12 38 15 50 26 48C32 47 32 39 31 36" fill="#22C55E" />
+                                        <!-- Nabe -->
+                                        <circle cx="32" cy="32" r="6" fill="#15803D" />
+                                        <circle cx="32" cy="32" r="2.5" fill="#DCFCE7" />
+                                    </g>
+                                </svg>
+                            </td>
+                            <!-- <td style="padding-left: 20px; "></td> -->
                         </tr>
                         <tr style="border-bottom: 1px solid gray;">
                             <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Zuluft</td>
                             <td id="tdSaunaZuluft" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; "></td>
+                            <!-- <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td> -->
+                            <!-- <td style="padding-left: 20px; "></td> -->
                         </tr>
                         <tr style="border-bottom: 1px solid gray;">
                             <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Decke</td>
                             <td id="tdSaunaDecke" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; "></td>
+                            <!-- <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td> -->
+                            <!-- <td style="padding-left: 20px; "></td> -->
                         </tr>
                         <tr style="border-bottom: 1px solid gray;">
                             <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Stromkasten</td>
                             <td id="tdSaunaStromkasten" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
-                            <td style="padding-left: 20px; "></td>
+                            <!-- <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td> -->
+                            <!-- <td style="padding-left: 20px; "></td> -->
                         </tr>
 
                         <!--
@@ -343,7 +381,7 @@
 	const timeDownloaderUrl = "timeDownloader.php";
     const verarbeitungTempFeuchtDownloaderUrl = "tempFeuchtDownloaderVerarbeitung.php"
     const zuschnittTempDownloaderUrl = "tempDownloaderZuschnitt.php"
-    const zuschnittTempSaunaUrl = "tempDownloaderSauna.php"
+    const saunaUrl = "tempDownloaderSauna.php"
     const halleDurchgangTempFeuchtDownloaderUrl = "tempFeuchtDownloaderHalleDurchgang.php"
     const halleLaserTempDownloaderUrl = "tempDownloaderHalleLaserKleberaum.php"
     const homeAssistantStatusFensterDownloaderUrl = "homeAssistantStates.php";
@@ -395,7 +433,7 @@
         if (((lastSuccessfullPowerDetailsDownload - nowMillis) > (1000 * 60 * 32)) // falls der letzte erfolgreiche long History call länger als 32 min her ist
            || (((lastSuccessfulCurrentPowerFlowDownload - nowMillis) > (1000 * 60 * 10)))) // ODER falls der letzte erfolgreiche current value call länger als 10 min her ist
         {
-            window.location.href = window.location.href;
+            window.location.reload();
         }
     }
 
@@ -421,14 +459,20 @@
                     document.getElementById("weatherWindIconDiv").classList.add("hide");
                     document.getElementById("weatherLullIconDiv").classList.remove("hide");
                 }
+            } else {
+                resetWetterData();
             }
         } catch (err) {
-            document.getElementById("weatherRainIconDiv").classList.add("hide");
-            document.getElementById("weatherDryIconDiv").classList.add("hide");
-            document.getElementById("weatherWindIconDiv").classList.add("hide");
-            document.getElementById("weatherLullIconDiv").classList.add("hide");
+            resetWetterData();
             console.error('Fehler beim Laden von ' + statusWetterDownloaderUrl + ':', err.message);
         }
+    }
+
+    function resetWetterData() {
+        document.getElementById("weatherRainIconDiv").classList.add("hide");
+        document.getElementById("weatherDryIconDiv").classList.add("hide");
+        document.getElementById("weatherWindIconDiv").classList.add("hide");
+        document.getElementById("weatherLullIconDiv").classList.add("hide");
     }
 
     function dateTimeView() {
@@ -487,6 +531,8 @@
 
                 document.getElementById("homeAssistantStatusFenster").innerHTML = html;
 
+            } else {
+                document.getElementById("homeAssistantStatusFenster").innerHTML = "";
             }
         } catch (err) {
             document.getElementById("homeAssistantStatusFenster").innerHTML = "";
@@ -524,13 +570,13 @@
             for (const wallBox of wallboxen) {
                 if (!wallBox || typeof wallBox !== "object") continue;
 
-                const id = wallBox.id ?? null;
+                //const id = wallBox.id ?? null;
                 const name = wallBox.name ?? "Unbekannte Wallbox";
-                const status = wallBox.status ?? "Unbekannt";
+                //const status = wallBox.status ?? "Unbekannt";
                 const powerKw = typeof wallBox.power_kw === "number" ? wallBox.power_kw : 0;
-                const sessionKwh = typeof wallBox.session_kwh === "number" ? wallBox.session_kwh : 0;
-                const totalKwh = typeof wallBox.total_kwh === "number" ? wallBox.total_kwh : 0;
-                const maxCurrentA = typeof wallBox.max_current_a === "number" ? wallBox.max_current_a : 0;
+                //const sessionKwh = typeof wallBox.session_kwh === "number" ? wallBox.session_kwh : 0;
+                //const totalKwh = typeof wallBox.total_kwh === "number" ? wallBox.total_kwh : 0;
+                //const maxCurrentA = typeof wallBox.max_current_a === "number" ? wallBox.max_current_a : 0;
                 wallboxenOutputs.push([name, powerKw + " kw"]);
             }
 
@@ -713,31 +759,46 @@
 
     async function loadSaunaData() {
         try {
-            const data = await fetchJsonSafe(zuschnittTempSaunaUrl);
+            const data = await fetchJsonSafe(saunaUrl);
             if (data) {
                 document.getElementById("tdSaunaAbluft").innerHTML = data?.tmpAbluft ?? "";
                 document.getElementById("tdSaunaZuluft").innerHTML = data?.tmpZuluft ?? "";
                 document.getElementById("tdSaunaDecke").innerHTML = data?.tmpDecke ?? "";
                 document.getElementById("tdSaunaStromkasten").innerHTML = data?.tmpStromkasten ?? "";
 
+                if (data?.lueftungAn) {
+                    const lueftungAn = data?.lueftungAn;
+                    document.getElementById("fan-running").style.display = lueftungAn ? "inline-block" : "none";
+                    document.getElementById("fan-stopped").style.display = lueftungAn ? "none" : "inline-block";
+                } else {
+                    document.getElementById("fan-running").style.display = "none";
+                    document.getElementById("fan-stopped").style.display = "none";
+                }
+
                 setTemperatureConditionedCssColor(data?.tmpAbluft, "tdSaunaAbluft");
                 setTemperatureConditionedCssColor(data?.tmpZuluft, "tdSaunaZuluft");
                 setTemperatureConditionedCssColor(data?.tmpDecke, "tdSaunaDecke");
                 setTemperatureConditionedCssColor(data?.tmpStromkasten, "tdSaunaStromkasten");
+            } else {
+                resetSaunaData();
             }
         } catch (err) {
-            document.getElementById("tdSaunaAbluft").innerHTML = "";
-            document.getElementById("tdSaunaZuluft").innerHTML = "";
-            document.getElementById("tdSaunaDecke").innerHTML = "";
-            document.getElementById("tdSaunaStromkasten").innerHTML = "";
-
-            setNeutralCss("tdSaunaAbluft");
-            setNeutralCss("tdSaunaZuluft");
-            setNeutralCss("tdSaunaDecke");
-            setNeutralCss("tdSaunaStromkasten");
-
-            console.error('Fehler beim Laden von ' + zuschnittTempSaunaUrl + ':', err.message);
+            resetSaunaData();
+            console.error('Fehler beim Laden von ' + saunaUrl + ':', err.message);
         }
+    }
+
+    function resetSaunaData() {
+        document.getElementById("tdSaunaAbluft").innerHTML = "";
+        document.getElementById("tdSaunaZuluft").innerHTML = "";
+        document.getElementById("tdSaunaDecke").innerHTML = "";
+        document.getElementById("tdSaunaStromkasten").innerHTML = "";
+        document.getElementById("fan-running").style.display = "none";
+        document.getElementById("fan-stopped").style.display = "none";
+        setNeutralCss("tdSaunaAbluft");
+        setNeutralCss("tdSaunaZuluft");
+        setNeutralCss("tdSaunaDecke");
+        setNeutralCss("tdSaunaStromkasten");
     }
 
     function setTemperatureConditionedCssColor(abluftTemperaturValue, htmlId) {
@@ -754,7 +815,7 @@
 
     function setNeutralCss(htmlId) {
         document.getElementById(htmlId).style.backgroundColor = "#FFFFFF";
-        document.getElementById(htmlId).style.color = "#FFFFFF";
+        document.getElementById(htmlId).style.color = "#000000";
     }
 
     function setWarnCss(htmlId) {
@@ -809,7 +870,7 @@
                 document.getElementById("tdHalleRolltorProzent").innerHTML = data?.feucht ?? "";
 
                 if (Number.isFinite(data?.tmp) && Number.isFinite(data?.feucht)) {
-                    document.getElementById("tdHalleRolltorTaupunkt").innerHTML(calcTaupunkt(data.tmp, data.feucht));
+                    document.getElementById("tdHalleRolltorTaupunkt").innerHTML = calcTaupunkt(data.tmp, data.feucht);
                 }
             }
         } catch (err) {

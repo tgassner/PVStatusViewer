@@ -230,12 +230,14 @@
                             <th style="padding-left: 10px;border-right: 1px solid gray; padding-right: 10px">% rF </th>
                             <th style="padding-left: 10px;">𝜏 °C</th>
                         </tr>
+                        <!--
                         <tr style="border-bottom: 1px solid gray;">
                             <td style="border-right: 1px solid gray;padding-right: 10px">Verarbeitung</td>
                             <td id="tdVerarbeitungGrad" style="padding-left: 10px; border-right: 1px solid gray; border-right: 1px solid gray; padding-right: 10px"></td>
                             <td id="tdVerarbeitungProzent" style="padding-left: 20px; border-right: 1px solid gray;border-right: 1px solid gray; padding-right: 10px"></td>
                             <td id="tdVerarbeitungTaupunkt" style="padding-left: 20px; "></td>
                         </tr>
+                        -->
                         <tr style="border-bottom: 1px solid gray;">
                             <td style="border-right: 1px solid gray;; padding-right: 10px">Zuschnitt Mitte</td>
                             <td id="tdZuschnittMitteGrad" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
@@ -278,12 +280,40 @@
                             <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
                             <td style="padding-left: 20px; "></td>
                         </tr>
+
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Abluft</td>
+                            <td id="tdSaunaAbluft" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Zuluft</td>
+                            <td id="tdSaunaZuluft" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Decke</td>
+                            <td id="tdSaunaDecke" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid gray;">
+                            <td style="border-right: 1px solid gray;; padding-right: 10px">Sauna Stromkasten</td>
+                            <td id="tdSaunaStromkasten" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
+                            <td style="padding-left: 20px; "></td>
+                        </tr>
+
+                        <!--
                         <tr>
                             <td style="border-right: 1px solid gray;; padding-right: 10px">Kleberaum</td>
                             <td id="tdKleberaum" style="padding-left: 10px; border-right: 1px solid gray; padding-right: 10px"></td>
                             <td style="padding-left: 20px; border-right: 1px solid gray; padding-right: 10px"></td>
                             <td style="padding-left: 20px; "></td>
                         </tr>
+                        -->
                     </table>
                 </div>
                 <div style="position: absolute; right:5px; font-size: 1.6vmin; bottom: 5px" id="lastrefresh"></div>
@@ -314,6 +344,7 @@
 	const timeDownloaderUrl = "timeDownloader.php";
     const verarbeitungTempFeuchtDownloaderUrl = "tempFeuchtDownloaderVerarbeitung.php"
     const zuschnittTempDownloaderUrl = "tempDownloaderZuschnitt.php"
+    const zuschnittTempSaunaUrl = "tempDownloaderSauna.php"
     const halleDurchgangTempFeuchtDownloaderUrl = "tempFeuchtDownloaderHalleDurchgang.php"
     const halleLaserKleberaumTempDownloaderUrl = "tempDownloaderHalleLaserKleberaum.php"
     const homeAssistantStatusFensterDownloaderUrl = "homeAssistantStates.php";
@@ -339,6 +370,9 @@
 
     lanInfoDownloader();
     setInterval(lanInfoDownloader, 3000); // 3 Sekunden
+
+    currentPowerFlowDownloader();
+    setInterval(currentPowerFlowDownloader, 20000); // 20 Sekunden
 
     dateTimeView();
     setInterval(dateTimeView, 2000); // 2 Sekunden
@@ -458,7 +492,7 @@
 
             jQuery("#homeAssistantStatusFenster").html(html);
         }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + zuschnittTempDownloaderUrl);
+            console.log("error " + a + b + c + "    used Url: " + homeAssistantStatusFensterDownloaderUrl);
         });
     }
 
@@ -644,86 +678,34 @@
         }
     }
 
-function currentPowerFlowDownloader() {
-		jQuery.getJSON(currentPowerFlowDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                return;
-            }
+    function calcTaupunkt(tempCelsius, relFeuchte) {
 
-            lastSuccessfulCurrentPowerFlowDownload  = new Date().getTime();
+        let a;
+        let b;
 
-			currentPowerUnit = json.siteCurrentPowerFlow.unit;
-			gridStatus = json.siteCurrentPowerFlow.GRID.status;
-			gridPowerGlobal = json.siteCurrentPowerFlow.GRID.currentPower;
-			loadStatus = json.siteCurrentPowerFlow.LOAD.status;
-			loadPower = json.siteCurrentPowerFlow.LOAD.currentPower;
-			pvStatus = json.siteCurrentPowerFlow.PV.status;
-			pvPower = json.siteCurrentPowerFlow.PV.currentPower;
-
-			overageVar = null;
-			for (const connection of json.siteCurrentPowerFlow.connections) {
-				if (connection.from.toLowerCase() === "load" && connection.to.toLowerCase() === "grid") {
-					overageVar = true;
-				}
-				
-				if (connection.from.toLowerCase() === "grid" && connection.to.toLowerCase() === "load") {
-					overageVar = false;
-				}
-			}
-			
-			var currentdate = new Date();
-            timeStampCurrentPowerFlow = getHours(currentdate) + ":" + getMinutes(currentdate) + ":" + getSeconds(currentdate) + " " + getDays(currentdate) + "." + getMonths(currentdate) + "." + getYears(currentdate);
-
-            let timeStampSmallHistory = getHours(currentdate) + ":" + getMinutes(currentdate) + ":" + getSeconds(currentdate);
-
-            var lineValues = [];
-            lineValues["gridPower"] = gridPowerGlobal;
-            lineValues["loadPower"] = loadPower;
-            lineValues["pvPower"] = pvPower;
-            lineValues["overage"] = overage();
-            smallHistoryDataStructure[timeStampSmallHistory] = lineValues;
-
-            if (Object.keys(smallHistoryDataStructure).length > 60) {
-                var keys = Object.keys(smallHistoryDataStructure);
-                keys.sort;
-                firstKey = keys[0];
-                delete smallHistoryDataStructure[firstKey];
-            }
-
-			drawCurrrentViews();
-			
-		}).fail(function(a, b, c) {
-			console.log("error " + a + b + c + "    used Url: " + currentPowerFlowDownloaderUrl);
-		});
-
-        function calcTaupunkt(tempCelsius, relFeuchte) {
-
-            let a;
-            let b;
-
-            if (tempCelsius >= 0) {
-                a = 7.5;
-                b = 237.3;
-            } else if (tempCelsius < 0) {
-                a = 7.6;
-                b = 240.7;
-            }
-
-            // Sättigungsdampfdruck in hPa
-            let sdd = 6.1078 * Math.pow(10, (a * tempCelsius) / (b + tempCelsius));
-
-            // Dampfdruck in hPa
-            let dd = sdd * (relFeuchte / 100);
-
-            // v-Parameter
-            let v = Math.log10(dd / 6.1078);
-
-            // Taupunkttemperatur (°C)
-            let tt = (b * v) / (a - v);
-            return Math.round((tt + Number.EPSILON) * 100) / 100;
+        if (tempCelsius >= 0) {
+            a = 7.5;
+            b = 237.3;
+        } else if (tempCelsius < 0) {
+            a = 7.6;
+            b = 240.7;
         }
 
+        // Sättigungsdampfdruck in hPa
+        let sdd = 6.1078 * Math.pow(10, (a * tempCelsius) / (b + tempCelsius));
 
+        // Dampfdruck in hPa
+        let dd = sdd * (relFeuchte / 100);
+
+        // v-Parameter
+        let v = Math.log10(dd / 6.1078);
+
+        // Taupunkttemperatur (°C)
+        let tt = (b * v) / (a - v);
+        return Math.round((tt + Number.EPSILON) * 100) / 100;
+    }
+
+    function currentPowerFlowDownloader() {
         jQuery.getJSON(verarbeitungTempFeuchtDownloaderUrl, function(json) {
             if (Object.hasOwn(json, "error")) {
                 return;
@@ -740,6 +722,8 @@ function currentPowerFlowDownloader() {
         }).fail(function(a, b, c) {
             console.log("error " + a + b + c + "    used Url: " + verarbeitungTempFeuchtDownloaderUrl);
         });
+
+        loadSaunaData();
 
         jQuery.getJSON(zuschnittTempDownloaderUrl, function(json) {
             if (Object.hasOwn(json, "error")) {
@@ -805,6 +789,28 @@ function currentPowerFlowDownloader() {
             console.log("error " + a + b + c + "    used Url: " + zuschnittTempDownloaderUrl);
         });
 	}
+
+    async function loadSaunaData() {
+        try {
+            document.getElementById("tdSaunaAbluft").innerHTML = "";
+            document.getElementById("tdSaunaZuluft").innerHTML = "";
+            document.getElementById("tdSaunaDecke").innerHTML = "";
+            document.getElementById("tdSaunaStromkasten").innerHTML = "";
+
+            const data = await fetchJsonSafe(zuschnittTempSaunaUrl);
+            console.log("XXXXXXXXXXXXXXXXXXXXX");
+            console.log(data);
+            console.log("XXXXXXXXXXXXXXXXXXXXX");
+            if (data) {
+                document.getElementById("tdSaunaAbluft").innerHTML = data?.tmpAbluft ?? "";
+                document.getElementById("tdSaunaZuluft").innerHTML = data?.tmpZuluft ?? "";
+                document.getElementById("tdSaunaDecke").innerHTML = data?.tmpDecke ?? "";
+                document.getElementById("tdSaunaStromkasten").innerHTML = data?.tmpStromkasten ?? "";
+            }
+        } catch (err) {
+            console.error('Fehler beim Laden:', err.message);
+        }
+    }
 
     /**
      * thx to https://itbalance.de/javascript-und-die-kalenderwoche/

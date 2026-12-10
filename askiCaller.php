@@ -162,7 +162,7 @@ try {
     // 5. Interner Verbrauch (Bilanz-Beispiel, Vorzeichen bei Bedarf anpassen):
     // Wenn Netzbezug > 0, PV >= 0, Wallboxen >= 0 und Batterie-Entladung < 0 (liefert Leistung ins Netz):
     // Gesamtverbrauch inkl. Wallboxen = Netzbezug + PV - Batterie_Ladung (bzw. + Batterie_Entladung)
-    $internalConsumptionTotalKw = max(0.0, $gridPowerKw + $pvPowerKw - $battPowerKw);
+    $internalConsumptionTotalKw = max(0.0, $gridPowerKw + $pvPowerKw + $battPowerKw);
     $internalConsumptionNoWbKw    = max(0.0, $internalConsumptionTotalKw - $wallboxesTotalKw);
 
     $response = [

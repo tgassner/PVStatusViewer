@@ -2,7 +2,6 @@
 <html lang="de">
 <head>
     <title>PV Status Viewer</title>
-    <script src="js/jquery-3.6.0.min.js"></script>
     <script src="js/chart.min.js"></script>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
@@ -402,10 +401,6 @@
 
     async function statusWetterDownloader() {
         try {
-            document.getElementById("weatherRainIconDiv").classList.add("hide");
-            document.getElementById("weatherDryIconDiv").classList.add("hide");
-            document.getElementById("weatherWindIconDiv").classList.add("hide");
-            document.getElementById("weatherLullIconDiv").classList.add("hide");
             const data = await fetchJsonSafe(statusWetterDownloaderUrl);
             if (data) {
                 let regen = data.regen;
@@ -428,6 +423,10 @@
                 }
             }
         } catch (err) {
+            document.getElementById("weatherRainIconDiv").classList.add("hide");
+            document.getElementById("weatherDryIconDiv").classList.add("hide");
+            document.getElementById("weatherWindIconDiv").classList.add("hide");
+            document.getElementById("weatherLullIconDiv").classList.add("hide");
             console.error('Fehler beim Laden von ' + statusWetterDownloaderUrl + ':', err.message);
         }
     }
@@ -441,58 +440,58 @@
         document.getElementById("DatumKw").innerHTML = "KW-" + getWeek(currentDate);
     }
 
-    function homeAssistantInfoDownloader() {
-        jQuery.getJSON(homeAssistantStatusFensterDownloaderUrl, function(json) {
-            if (Object.hasOwn(json, "error")) {
-                jQuery("#homeAssistantStatusFenster").html("");
-                return;
-            }
-
-            let html = "<table style='margin-right:auto; margin-left: auto; font-family:khand, Helvetica, Arial, sans-serif; font-size: 1.6vmin; font-weight: bold;border-collapse: collapse;'>";
-            html += "<tr style='margin-right=1vh;border-bottom: 2px solid black'>";
-            html += "<td style='border-right: 1px solid gray;padding-right: 10px;vertical-align: bottom'>Fenster</td>";
-            html += "<td style='border-right: 1px solid gray;padding-left: 10px;padding-right: 10px;;vertical-align: bottom'>Status</td>";
-            html += "<td style='padding-left: 1vh;vertical-align: bottom'>schließt auto-<br>matisch in</td>";
-            html += "</tr>";
-            for (const shutterId in json) {
-                let shutter = json[shutterId];
-                let name = shutter["name"];
-                nameParts = name.split(" ");
-                if (nameParts.length === 2) {
-                    name = "<span style='font-weight: normal'>" + nameParts[0] + "</span><br>" + nameParts[1];
-                } else if (nameParts.length === 3) {
-                    name = "<span style='font-weight: normal'>" + nameParts[0] + "</span><br>" + nameParts[1] + " " + nameParts[2];
-                }
-
-                let state = shutter["state"];
-                let timerActive = shutter["timerActive"];
-                let timeToClose = shutter["timeToClose"];
-
-                let stateAdditionalStyle = "";
-                if (state.toUpperCase() === "OFFEN" || state.toUpperCase() === "OPEN") {
-                    stateAdditionalStyle = "background: aquamarine;";
-                } else if (state.toUpperCase() === "ÖFFNEND" || state.toUpperCase() === "OPENING") {
-                    stateAdditionalStyle = "background: cadetblue;";
-                } else if (state.toUpperCase() === "SCHLIESSEND" || state.toUpperCase() === "CLOSING") {
-                    stateAdditionalStyle = "background: cadetblue;";
-                }
-
-                html += "<tr style='border-top: 1px solid gray'>";
-                html += "<td style='border-right: 1px solid gray;padding-right: 1vh;'>" + name + "</td>";
-                html += "<td style='border-right: 1px solid gray;padding-left: 1vh;padding-right: 1vh;" + stateAdditionalStyle + "'>" + state + "</td>";
-                if (timerActive) {
-                    html += "<td style='padding-left: 1vh;'>" + timeToClose + "</td>";
-                } else {
-                    html += "<td style='padding-left: 1vh;'></td>";
-                }
+    async function homeAssistantInfoDownloader() {
+        try {
+            const data = await fetchJsonSafe(homeAssistantStatusFensterDownloaderUrl);
+            if (data) {
+                let html = "<table style='margin-right:auto; margin-left: auto; font-family:khand, Helvetica, Arial, sans-serif; font-size: 1.6vmin; font-weight: bold;border-collapse: collapse;'>";
+                html += "<tr style='margin-right=1vh;border-bottom: 2px solid black'>";
+                html += "<td style='border-right: 1px solid gray;padding-right: 10px;vertical-align: bottom'>Fenster</td>";
+                html += "<td style='border-right: 1px solid gray;padding-left: 10px;padding-right: 10px;;vertical-align: bottom'>Status</td>";
+                html += "<td style='padding-left: 1vh;vertical-align: bottom'>schließt auto-<br>matisch in</td>";
                 html += "</tr>";
-            }
-            html += "</table>";
+                for (const shutterId in data) {
+                    let shutter = data[shutterId];
+                    let name = shutter["name"];
+                    nameParts = name.split(" ");
+                    if (nameParts.length === 2) {
+                        name = "<span style='font-weight: normal'>" + nameParts[0] + "</span><br>" + nameParts[1];
+                    } else if (nameParts.length === 3) {
+                        name = "<span style='font-weight: normal'>" + nameParts[0] + "</span><br>" + nameParts[1] + " " + nameParts[2];
+                    }
 
-            jQuery("#homeAssistantStatusFenster").html(html);
-        }).fail(function(a, b, c) {
-            console.log("error " + a + b + c + "    used Url: " + homeAssistantStatusFensterDownloaderUrl);
-        });
+                    let state = shutter["state"];
+                    let timerActive = shutter["timerActive"];
+                    let timeToClose = shutter["timeToClose"];
+
+                    let stateAdditionalStyle = "";
+                    if (state.toUpperCase() === "OFFEN" || state.toUpperCase() === "OPEN") {
+                        stateAdditionalStyle = "background: aquamarine;";
+                    } else if (state.toUpperCase() === "ÖFFNEND" || state.toUpperCase() === "OPENING") {
+                        stateAdditionalStyle = "background: cadetblue;";
+                    } else if (state.toUpperCase() === "SCHLIESSEND" || state.toUpperCase() === "CLOSING") {
+                        stateAdditionalStyle = "background: cadetblue;";
+                    }
+
+                    html += "<tr style='border-top: 1px solid gray'>";
+                    html += "<td style='border-right: 1px solid gray;padding-right: 1vh;'>" + name + "</td>";
+                    html += "<td style='border-right: 1px solid gray;padding-left: 1vh;padding-right: 1vh;" + stateAdditionalStyle + "'>" + state + "</td>";
+                    if (timerActive) {
+                        html += "<td style='padding-left: 1vh;'>" + timeToClose + "</td>";
+                    } else {
+                        html += "<td style='padding-left: 1vh;'></td>";
+                    }
+                    html += "</tr>";
+                }
+                html += "</table>";
+
+                document.getElementById("homeAssistantStatusFenster").innerHTML = html;
+
+            }
+        } catch (err) {
+            document.getElementById("homeAssistantStatusFenster").innerHTML = "";
+            console.error('Fehler beim Laden von ' + homeAssistantStatusFensterDownloaderUrl + ':', err.message);
+        }
     }
 
     async function loadAskiData() {
@@ -714,20 +713,58 @@
 
     async function loadSaunaData() {
         try {
-            document.getElementById("tdSaunaAbluft").innerHTML = "";
-            document.getElementById("tdSaunaZuluft").innerHTML = "";
-            document.getElementById("tdSaunaDecke").innerHTML = "";
-            document.getElementById("tdSaunaStromkasten").innerHTML = "";
             const data = await fetchJsonSafe(zuschnittTempSaunaUrl);
             if (data) {
                 document.getElementById("tdSaunaAbluft").innerHTML = data?.tmpAbluft ?? "";
                 document.getElementById("tdSaunaZuluft").innerHTML = data?.tmpZuluft ?? "";
                 document.getElementById("tdSaunaDecke").innerHTML = data?.tmpDecke ?? "";
                 document.getElementById("tdSaunaStromkasten").innerHTML = data?.tmpStromkasten ?? "";
+
+                setTemperatureConditionedCssColor(data?.tmpAbluft, "tdSaunaAbluft");
+                setTemperatureConditionedCssColor(data?.tmpZuluft, "tdSaunaZuluft");
+                setTemperatureConditionedCssColor(data?.tmpDecke, "tdSaunaDecke");
+                setTemperatureConditionedCssColor(data?.tmpStromkasten, "tdSaunaStromkasten");
             }
         } catch (err) {
+            document.getElementById("tdSaunaAbluft").innerHTML = "";
+            document.getElementById("tdSaunaZuluft").innerHTML = "";
+            document.getElementById("tdSaunaDecke").innerHTML = "";
+            document.getElementById("tdSaunaStromkasten").innerHTML = "";
+
+            setNeutralCss("tdSaunaAbluft");
+            setNeutralCss("tdSaunaZuluft");
+            setNeutralCss("tdSaunaDecke");
+            setNeutralCss("tdSaunaStromkasten");
+
             console.error('Fehler beim Laden von ' + zuschnittTempSaunaUrl + ':', err.message);
         }
+    }
+
+    function setTemperatureConditionedCssColor(abluftTemperaturValue, htmlId) {
+        if (Number.isFinite(abluftTemperaturValue)) {
+            if (abluftTemperaturValue > 48) {
+                setErrorCss(htmlId);
+            } else if (abluftTemperaturValue > 40) {
+                setWarnCss(htmlId);
+            } else {
+                setNeutralCss(htmlId);
+            }
+        }
+    }
+
+    function setNeutralCss(htmlId) {
+        document.getElementById(htmlId).style.backgroundColor = "#FFFFFF";
+        document.getElementById(htmlId).style.color = "#FFFFFF";
+    }
+
+    function setWarnCss(htmlId) {
+        document.getElementById(htmlId).style.backgroundColor = "#FFF3CD";
+        document.getElementById(htmlId).style.color = "#663C00";
+    }
+
+    function setErrorCss(htmlId) {
+        document.getElementById(htmlId).style.backgroundColor = "#D32F2F";
+        document.getElementById(htmlId).style.color = "#FFFFFF";
     }
 
     async function loadZuschnittData() {

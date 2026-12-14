@@ -766,7 +766,7 @@
                 document.getElementById("tdSaunaDecke").innerHTML = data?.tmpDecke ?? "";
                 document.getElementById("tdSaunaStromkasten").innerHTML = data?.tmpStromkasten ?? "";
 
-                if (data?.lueftungAn) {
+                if (data?.lueftungAn !== undefined && data?.lueftungAn !== null) {
                     const lueftungAn = data?.lueftungAn;
                     document.getElementById("fan-running").style.display = lueftungAn ? "inline-block" : "none";
                     document.getElementById("fan-stopped").style.display = lueftungAn ? "none" : "inline-block";
